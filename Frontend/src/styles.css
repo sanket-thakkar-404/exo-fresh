@@ -1,0 +1,269 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =================================================================
+ * EXOFRESH Boutique — Design System
+ * Source of truth: DESIGN.md
+ * ============================================================= */
+
+:root {
+  /* Surface */
+  --surface: #eaffea;
+  --surface-dim: #cae0cb;
+  --surface-bright: #eaffea;
+  --surface-lowest: #ffffff;
+  --surface-low: #e3fae4;
+  --surface-container: #ddf4de;
+  --surface-high: #d8eed8;
+  --surface-highest: #d2e8d3;
+  --on-surface: #0d1f12;
+  --on-surface-variant: #40493e;
+  --inverse-surface: #223526;
+  --inverse-on-surface: #e0f7e1;
+  --outline: #707a6d;
+  --outline-variant: #bfc9bb;
+
+  /* Brand */
+  --primary: #005118;
+  --on-primary: #ffffff;
+  --primary-container: #1a6b2a;
+  --on-primary-container: #98e999;
+  --inverse-primary: #88d98a;
+
+  --secondary: #735b28;
+  --on-secondary: #ffffff;
+  --secondary-container: #fedb9c;
+  --on-secondary-container: #785f2b;
+
+  --tertiary: #00511f;
+  --on-tertiary: #ffffff;
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+
+  /* shadcn aliases — kept so primitives still work */
+  --background: var(--surface);
+  --foreground: var(--on-surface);
+  --card: var(--surface-lowest);
+  --card-foreground: var(--on-surface);
+  --popover: var(--surface-lowest);
+  --popover-foreground: var(--on-surface);
+  --primary-foreground: var(--on-primary);
+  --secondary-foreground: var(--on-secondary);
+  --muted: var(--surface-container);
+  --muted-foreground: var(--on-surface-variant);
+  --accent: var(--surface-high);
+  --accent-foreground: var(--on-surface);
+  --destructive: var(--error);
+  --destructive-foreground: var(--on-error);
+  --border: var(--outline-variant);
+  --input: var(--outline-variant);
+  --ring: var(--primary-container);
+  --radius: 0.25rem;
+
+  --shadow-signature: 0 12px 32px rgba(26, 107, 42, 0.12);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-lowest: var(--surface-lowest);
+  --color-surface-low: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-high: var(--surface-high);
+  --color-surface-highest: var(--surface-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-inverse-primary: var(--inverse-primary);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+
+  --color-error: var(--error);
+
+  /* shadcn pass-through */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-logo: "Italiana", "EB Garamond", serif;
+
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--outline-variant);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  h1, h2, h3, h4 {
+    font-family: "EB Garamond", Georgia, serif;
+    font-weight: 400;
+    color: var(--on-surface);
+  }
+}
+
+/* ============ Typography utilities ============ */
+.exo-display {
+  font-family: "EB Garamond", Georgia, serif !important;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 48px;
+  line-height: 52px;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) {
+  .exo-display { font-size: 84px; line-height: 92px; }
+}
+.exo-h1 {
+  font-family: "EB Garamond", Georgia, serif !important;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 36px;
+  line-height: 44px;
+}
+@media (min-width: 768px) {
+  .exo-h1 { font-size: 48px; line-height: 56px; }
+}
+.exo-h2 {
+  font-family: "EB Garamond", Georgia, serif !important;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 36px;
+}
+@media (min-width: 768px) {
+  .exo-h2 { font-size: 36px; line-height: 44px; }
+}
+.exo-h3 {
+  font-family: "EB Garamond", Georgia, serif !important;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+}
+.exo-eyebrow {
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.exo-btn {
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.exo-body-lg {
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+}
+.exo-body-md {
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+}
+.exo-label {
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+}
+.exo-logo {
+  font-family: "Italiana", "EB Garamond", serif !important;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.shadow-signature { box-shadow: 0 12px 32px rgba(26, 107, 42, 0.12); }
+.container-exo {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+@media (min-width: 1024px) {
+  .container-exo { padding-left: 80px; padding-right: 80px; }
+}
+.section-pad { padding-top: 64px; padding-bottom: 64px; }
+@media (min-width: 1024px) {
+  .section-pad { padding-top: 120px; padding-bottom: 120px; }
+}
+
+/* Marquee */
+@keyframes exo-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.exo-marquee-track {
+  animation: exo-marquee 30s linear infinite;
+  will-change: transform;
+}
+@media (max-width: 768px) {
+  .exo-marquee-track { animation-duration: 20s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exo-marquee-track { animation: none; }
+}
+
+/* Interactive borders */
+.exo-card-border {
+  border: 1px solid var(--outline-variant);
+  transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.25,0.1,0.25,1);
+}
+.exo-card-border:hover {
+  border-color: var(--primary-container);
+}
+
+/* Focus rings */
+*:focus-visible {
+  outline: 2px solid var(--primary-container);
+  outline-offset: 2px;
+}
